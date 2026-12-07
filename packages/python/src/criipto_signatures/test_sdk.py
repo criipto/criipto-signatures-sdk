@@ -94,21 +94,22 @@ class TestClass:
       )
     )
 
-    assert signatureOrder.id
+    try:
+      assert signatureOrder.id
 
-    assert signatureOrder.traceId
+      assert signatureOrder.traceId
 
-    signatory = await unwrapResult(
-      sdk.addSignatory(AddSignatoryInput(signatureOrderId=signatureOrder.id))
-    )
-
-    assert signatory.href
-
-    await unwrapResult(
-      sdk.cancelSignatureOrder(
-        CancelSignatureOrderInput(signatureOrderId=signatureOrder.id)
+      signatory = await unwrapResult(
+        sdk.addSignatory(AddSignatoryInput(signatureOrderId=signatureOrder.id))
       )
-    )
+
+      assert signatory.href
+    finally:
+      await unwrapResult(
+        sdk.cancelSignatureOrder(
+          CancelSignatureOrderInput(signatureOrderId=signatureOrder.id)
+        )
+      )
 
   @pytest.mark.asyncio
   async def test_create_signature_order_with_form(
@@ -133,21 +134,22 @@ class TestClass:
       )
     )
 
-    document = signatureOrder.documents[0]
-    # TODO: This should use an auto-generated type guard, instead of an instanceof check.
-    assert isinstance(
-      document,
-      CreateSignatureOrder_CreateSignatureOrderOutput_SignatureOrder_Document_PdfDocument,
-    )
-
-    assert document.form is not None
-    assert document.form.enabled
-
-    await unwrapResult(
-      sdk.cancelSignatureOrder(
-        CancelSignatureOrderInput(signatureOrderId=signatureOrder.id)
+    try:
+      document = signatureOrder.documents[0]
+      # TODO: This should use an auto-generated type guard, instead of an instanceof check.
+      assert isinstance(
+        document,
+        CreateSignatureOrder_CreateSignatureOrderOutput_SignatureOrder_Document_PdfDocument,
       )
-    )
+
+      assert document.form is not None
+      assert document.form.enabled
+    finally:
+      await unwrapResult(
+        sdk.cancelSignatureOrder(
+          CancelSignatureOrderInput(signatureOrderId=signatureOrder.id)
+        )
+      )
 
   @pytest.mark.asyncio
   async def test_change_max_signatories(
@@ -164,21 +166,24 @@ class TestClass:
       )
     )
 
-    assert signatureOrder.id
+    try:
+      assert signatureOrder.id
 
-    changedSignatureOrder = await unwrapResult(
-      sdk.changeSignatureOrder(
-        ChangeSignatureOrderInput(signatureOrderId=signatureOrder.id, maxSignatories=20)
+      changedSignatureOrder = await unwrapResult(
+        sdk.changeSignatureOrder(
+          ChangeSignatureOrderInput(
+            signatureOrderId=signatureOrder.id, maxSignatories=20
+          )
+        )
       )
-    )
 
-    assert changedSignatureOrder.maxSignatories == 20
-
-    await unwrapResult(
-      sdk.cancelSignatureOrder(
-        CancelSignatureOrderInput(signatureOrderId=signatureOrder.id)
+      assert changedSignatureOrder.maxSignatories == 20
+    finally:
+      await unwrapResult(
+        sdk.cancelSignatureOrder(
+          CancelSignatureOrderInput(signatureOrderId=signatureOrder.id)
+        )
       )
-    )
 
   @pytest.mark.asyncio
   async def test_query_signature_orders(
@@ -196,24 +201,25 @@ class TestClass:
       )
     )
 
-    signatureOrders = await unwrapResult(
-      sdk.querySignatureOrders(first=1000, status=SignatureOrderStatus.OPEN)
-    )
-
-    createdSignatureOrder = next(
-      _signatureOrder
-      for _signatureOrder in signatureOrders
-      if _signatureOrder.id == signatureOrder.id
-    )
-
-    assert createdSignatureOrder is not None
-    assert createdSignatureOrder.title == title
-
-    await unwrapResult(
-      sdk.cancelSignatureOrder(
-        CancelSignatureOrderInput(signatureOrderId=signatureOrder.id)
+    try:
+      signatureOrders = await unwrapResult(
+        sdk.querySignatureOrders(first=1000, status=SignatureOrderStatus.OPEN)
       )
-    )
+
+      createdSignatureOrder = next(
+        _signatureOrder
+        for _signatureOrder in signatureOrders
+        if _signatureOrder.id == signatureOrder.id
+      )
+
+      assert createdSignatureOrder is not None
+      assert createdSignatureOrder.title == title
+    finally:
+      await unwrapResult(
+        sdk.cancelSignatureOrder(
+          CancelSignatureOrderInput(signatureOrderId=signatureOrder.id)
+        )
+      )
 
   @pytest.mark.asyncio
   async def test_signature_order_role(
@@ -231,14 +237,17 @@ class TestClass:
       )
     )
 
-    signatory = await unwrapResult(
-      sdk.addSignatory(AddSignatoryInput(signatureOrderId=signatureOrder.id, role=role))
-    )
-
-    assert signatory.role == role
-
-    await unwrapResult(
-      sdk.cancelSignatureOrder(
-        CancelSignatureOrderInput(signatureOrderId=signatureOrder.id)
+    try:
+      signatory = await unwrapResult(
+        sdk.addSignatory(
+          AddSignatoryInput(signatureOrderId=signatureOrder.id, role=role)
+        )
       )
-    )
+
+      assert signatory.role == role
+    finally:
+      await unwrapResult(
+        sdk.cancelSignatureOrder(
+          CancelSignatureOrderInput(signatureOrderId=signatureOrder.id)
+        )
+      )
