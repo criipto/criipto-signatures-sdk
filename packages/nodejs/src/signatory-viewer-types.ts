@@ -338,6 +338,8 @@ export type CreateSignatureOrderSignatoryInput = {
 };
 
 export type CreateSignatureOrderUiInput = {
+  /** Redirect URIs your own signing frontend may pass to startCriiptoVerifyEvidenceProvider, where the signatory returns after the e-ID login. Unlike signatoryRedirectUri, this is not where the signatory lands after signing. The default signing UI is always allowed. Must be absolute https URIs, or http on localhost. Matched on scheme, host, port and path; query and fragment are ignored. Not enforced yet. */
+  allowedRedirectUris?: InputMaybe<Array<Scalars['String']['input']>>;
   /** Removes the UI options to reject a document or signature order. */
   disableRejection?: InputMaybe<Scalars['Boolean']['input']>;
   /** Adds an UI option for the signatory to cancel, will return to 'signatoryRedirectUri' if defined. */
@@ -1252,13 +1254,6 @@ export type StartCriiptoVerifyEvidenceProviderOutput = CriiptoVerifyEvidenceProv
 export type Tenant = {
   __typename?: 'Tenant';
   id: Scalars['ID']['output'];
-  webhookLogs: Array<WebhookInvocation>;
-};
-
-export type TenantWebhookLogsArgs = {
-  from: Scalars['String']['input'];
-  succeeded?: InputMaybe<Scalars['Boolean']['input']>;
-  to: Scalars['String']['input'];
 };
 
 export type TimestampToken = {
