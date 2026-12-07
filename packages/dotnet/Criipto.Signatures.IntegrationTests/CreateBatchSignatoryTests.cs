@@ -27,6 +27,7 @@ public class CreateBatchSignatoryTests
                 documents = DefaultDocuments,
             }
         );
+        await using var signatureOrderACleanup = new CancelOnDispose(client, signatureOrderA);
 
         var signatoryA = await client.AddSignatory(signatureOrderA);
 
@@ -38,6 +39,7 @@ public class CreateBatchSignatoryTests
                 documents = DefaultDocuments,
             }
         );
+        await using var signatureOrderBCleanup = new CancelOnDispose(client, signatureOrderB);
 
         var signatoryB = await client.AddSignatory(signatureOrderB);
 
@@ -94,6 +96,7 @@ public class CreateBatchSignatoryTests
                 documents = DefaultDocuments,
             }
         );
+        await using var signatureOrderACleanup = new CancelOnDispose(client, signatureOrderA);
 
         var signatoryA = await client.AddSignatory(signatureOrderA);
 
@@ -105,6 +108,7 @@ public class CreateBatchSignatoryTests
                 documents = DefaultDocuments,
             }
         );
+        await using var signatureOrderBCleanup = new CancelOnDispose(client, signatureOrderB);
 
         var signatoryB = await client.AddSignatory(signatureOrderB);
 
