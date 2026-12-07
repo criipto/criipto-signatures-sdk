@@ -53,6 +53,7 @@ test('can authenticate with criiptoVerify mock', async t => {
     expiresInDays: 1,
     documents: [documentFixture],
   });
+  t.teardown(() => applicationClient.cancelSignatureOrder(signatureOrder.id));
   const signatory = await applicationClient.addSignatory(signatureOrder.id);
 
   const signatoryClient = new SignatoryViewerClient({
@@ -93,6 +94,7 @@ test('can sign with criiptoVerify mock', async t => {
     expiresInDays: 1,
     documents: [documentFixture],
   });
+  t.teardown(() => applicationClient.cancelSignatureOrder(signatureOrder.id));
   const signatory = await applicationClient.addSignatory(signatureOrder.id);
 
   const signatoryClient = new SignatoryViewerClient({
@@ -144,6 +146,7 @@ test('can authenticate to view', async t => {
     documents: [documentFixture],
     evidenceValidationStages: ['VIEW', 'SIGN'],
   });
+  t.teardown(() => applicationClient.cancelSignatureOrder(signatureOrder.id));
   const signatory = await applicationClient.addSignatory(signatureOrder.id);
 
   const signatoryClient = new SignatoryViewerClient({
@@ -191,6 +194,7 @@ test('can authenticate to view and then sign', async t => {
     documents: [documentFixture],
     evidenceValidationStages: ['VIEW', 'SIGN'],
   });
+  t.teardown(() => applicationClient.cancelSignatureOrder(signatureOrder.id));
   const signatory = await applicationClient.addSignatory(signatureOrder.id);
 
   const signatoryClient = new SignatoryViewerClient({
@@ -266,6 +270,7 @@ test('can authenticate with criiptoVerify mock against a custom endpoint', async
     expiresInDays: 1,
     documents: [documentFixture],
   });
+  t.teardown(() => applicationClient.cancelSignatureOrder(signatureOrder.id));
   const signatory = await applicationClient.addSignatory(signatureOrder.id);
 
   const signatoryClient = new SignatoryViewerClient(

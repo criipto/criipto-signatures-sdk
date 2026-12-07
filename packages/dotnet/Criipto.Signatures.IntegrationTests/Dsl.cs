@@ -1,3 +1,4 @@
+using Criipto.Signatures.Models;
 using Microsoft.Extensions.Configuration;
 using Xunit;
 
@@ -27,6 +28,12 @@ public class Dsl
     {
         get => Configuration["CRIIPTO_SIGNATURES_CLIENT_SECRET"]!;
     }
+}
+
+public sealed class CancelOnDispose(CriiptoSignaturesClient client, SignatureOrder signatureOrder)
+    : IAsyncDisposable
+{
+    public async ValueTask DisposeAsync() => await client.CancelSignatureOrder(signatureOrder);
 }
 
 public class DslTests

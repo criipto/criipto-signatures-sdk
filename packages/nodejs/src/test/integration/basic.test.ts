@@ -53,6 +53,7 @@ test('can create signature order with signatory', async t => {
     expiresInDays: 1,
     documents: [documentFixture],
   });
+  t.teardown(() => client.cancelSignatureOrder(signatureOrder.id));
 
   t.truthy(signatureOrder);
   t.truthy(signatureOrder.id);
@@ -67,8 +68,6 @@ test('can create signature order with signatory', async t => {
   t.truthy(fetched!.id);
   t.truthy('documents' in fetched! ? fetched!.documents[0].blob! : (null as any));
   t.truthy('documents' in fetched! ? Buffer.isBuffer(fetched!.documents[0].blob!) : (null as any));
-
-  await client.cancelSignatureOrder(signatureOrder!.id);
 });
 
 test('can create signature order with form enabled', async t => {
@@ -92,6 +91,7 @@ test('can create signature order with form enabled', async t => {
       },
     ],
   });
+  t.teardown(() => client.cancelSignatureOrder(signatureOrder.id));
 
   t.truthy(signatureOrder);
   t.truthy(signatureOrder.id);
@@ -116,6 +116,7 @@ test('can query signatory.signatureOrder.signatories (regression test)', async t
     expiresInDays: 1,
     documents: [documentFixture],
   });
+  t.teardown(() => client.cancelSignatureOrder(signatureOrder.id));
   const { id: signatoryId } = await client.addSignatory(signatureOrder!.id);
 
   // ACT
@@ -133,6 +134,7 @@ test('can create batch signatory', async t => {
     expiresInDays: 1,
     documents: [documentFixture],
   });
+  t.teardown(() => client.cancelSignatureOrder(signatureOrderA.id));
   const { id: signatoryIdA } = await client.addSignatory(signatureOrderA!.id);
 
   const signatureOrderB = await client.createSignatureOrder({
@@ -140,6 +142,7 @@ test('can create batch signatory', async t => {
     expiresInDays: 1,
     documents: [documentFixture],
   });
+  t.teardown(() => client.cancelSignatureOrder(signatureOrderB.id));
   const { id: signatoryIdB } = await client.addSignatory(signatureOrderB!.id);
 
   let batchSignatoryItems = [
@@ -181,12 +184,11 @@ test('can create signature order against a custom endpoint', async t => {
     expiresInDays: 1,
     documents: [documentFixture],
   });
+  t.teardown(() => client.cancelSignatureOrder(signatureOrder.id));
 
   // ASSERT
   t.truthy(signatureOrder);
   t.truthy(signatureOrder.id);
-
-  await client.cancelSignatureOrder(signatureOrder.id);
 });
 
 test('can change signature order with new maxSignatories', async t => {
@@ -198,6 +200,7 @@ test('can change signature order with new maxSignatories', async t => {
     documents: [documentFixture],
     maxSignatories: 10,
   });
+  t.teardown(() => client.cancelSignatureOrder(signatureOrder.id));
 
   const newMaxSignatories = 20;
 

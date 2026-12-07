@@ -24,6 +24,7 @@ public class ExtendSignatureOrderTests
                 ],
             }
         );
+        await using var signatureOrderCleanup = new CancelOnDispose(client, signatureOrder);
 
         // Act
         var actual = await client.ExtendSignatureOrder(

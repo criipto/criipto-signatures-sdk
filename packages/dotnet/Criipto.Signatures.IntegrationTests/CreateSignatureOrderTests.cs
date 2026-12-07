@@ -61,6 +61,7 @@ public class CreateSignatureOrderTests
                 documents = DefaultDocuments,
             }
         );
+        await using var signatureOrderCleanup = new CancelOnDispose(client, signatureOrder);
 
         Assert.NotNull(signatureOrder?.id);
         Assert.NotNull(signatureOrder?.traceId);
@@ -82,11 +83,10 @@ public class CreateSignatureOrderTests
                 documents = DefaultDocuments,
             }
         );
+        await using var signatureOrderCleanup = new CancelOnDispose(client, signatureOrder);
 
         Assert.NotNull(signatureOrder?.id);
         Assert.NotNull(signatureOrder?.traceId);
-
-        await client.CancelSignatureOrder(signatureOrder!);
     }
 
     [Fact]
@@ -110,6 +110,7 @@ public class CreateSignatureOrderTests
                 ],
             }
         );
+        await using var signatureOrderCleanup = new CancelOnDispose(client, signatureOrder);
 
         Assert.NotNull(signatureOrder?.id);
 
@@ -159,6 +160,7 @@ public class CreateSignatureOrderTests
                 ],
             }
         );
+        await using var signatureOrderCleanup = new CancelOnDispose(client, signatureOrder);
 
         Assert.NotNull(signatureOrder?.id);
 

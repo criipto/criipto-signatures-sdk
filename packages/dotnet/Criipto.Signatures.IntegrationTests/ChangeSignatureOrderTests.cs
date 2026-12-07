@@ -26,6 +26,7 @@ public class ChangeSignatureOrderTests
                 maxSignatories = 10,
             }
         );
+        await using var signatureOrderCleanup = new CancelOnDispose(client, signatureOrder);
 
         var newMaxSignatories = 20;
 

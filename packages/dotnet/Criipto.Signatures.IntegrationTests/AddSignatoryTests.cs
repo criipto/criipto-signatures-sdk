@@ -24,6 +24,7 @@ public class AddSignatoryTests
                 ],
             }
         );
+        await using var signatureOrderCleanup = new CancelOnDispose(client, signatureOrder);
 
         // Act
         var signatory = await client.AddSignatory(signatureOrder);
