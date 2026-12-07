@@ -330,6 +330,7 @@ pub struct CreateSignatureOrderSignatoryInput {
 ///
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct CreateSignatureOrderUIInput {
+    pub allowedRedirectUris: Option<Vec<crate::scalars::String>>,
     pub disableRejection: Option<crate::scalars::Boolean>,
     pub enableCancel: Option<crate::scalars::Boolean>,
     pub language: Option<crate::generated::types::Language>,
@@ -1481,7 +1482,6 @@ impl StartCriiptoVerifyEvidenceProviderOutput {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Tenant {
     pub id: crate::scalars::ID,
-    pub webhookLogs: Vec<WebhookInvocation>,
 }
 
 ///
