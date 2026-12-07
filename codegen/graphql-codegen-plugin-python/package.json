@@ -35,5 +35,8 @@
     "extensions": [
       "ts"
     ]
+  },
+  "overrides": {
+    "tar": "^8.0.0"
   }
 }

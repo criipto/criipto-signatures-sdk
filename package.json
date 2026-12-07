@@ -68,5 +68,8 @@
     "*.py": [
       "uvx ruff format"
     ]
+  },
+  "overrides": {
+    "tar": "^8.0.0"
   }
 }
